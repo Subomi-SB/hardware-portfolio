@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olaoluwasubomi Owolala | Hardware &amp; Embedded Systems Portfolio</title>
+
+  <!-- Google Fonts: Inter and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#0a0d12',
+            card: '#111620',
+            borderdark: '#1e293b',
+            cyanaccent: '#38bdf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Deep Dark-Mode Engineering Background with Subtle Dot-Grid Texture */
+    body {
+      background-color: #0a0d12;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.13) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: #e2e8f0;
+    }
+
+    /* Subtle top ambient glow */
+    .ambient-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 45%);
+    }
+
+    /* Card surface */
+    .project-card {
+      background-color: rgba(17, 22, 32, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid #1e293b;
+    }
+
+    /* Profile image helper class */
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0.75rem;
+    }
+
+    /* Active Media Tab */
+    .media-tab.active {
+      background-color: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #38bdf8;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyanaccent/30 selection:text-cyanaccent overflow-x-hidden">
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 rounded-xl border border-cyanaccent/40 bg-card/95 px-4 py-3 font-mono text-xs text-cyanaccent shadow-2xl backdrop-blur-md">
+    <span class="h-2 w-2 rounded-full bg-cyanaccent"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- =========================================================
+       STICKY MINIMAL NAVIGATION
+  ========================================================== -->
+  <header class="sticky top-0 z-40 border-b border-borderdark/80 bg-canvas/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+      <!-- Brand -->
+      <a href="#hero" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white transition hover:text-cyanaccent">
+        <span class="h-2 w-2 rounded-full bg-cyanaccent"></span>
+        <span>Olaoluwasubomi Owolala</span>
+      </a>
+
+      <!-- Desktop Jump Links -->
+      <nav class="hidden items-center gap-6 font-mono text-xs text-slate-400 md:flex">
+        <a href="#project-1" class="transition hover:text-cyanaccent">01 Robotic Arm</a>
+        <a href="#project-2" class="transition hover:text-cyanaccent">02 Data Logger</a>
+        <a href="#project-3" class="transition hover:text-cyanaccent">03 Air Quality</a>
+        <a href="#project-4" class="transition hover:text-cyanaccent">04 Humidification</a>
+        <a href="#contact" class="rounded-lg border border-borderdark bg-card px-3 py-1.5 text-slate-200 transition hover:border-cyanaccent/50 hover:text-cyanaccent">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="rounded-lg border border-borderdark bg-card p-2 text-slate-300 md:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden border-t border-borderdark bg-canvas/95 px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-3 font-mono text-xs text-slate-300">
+        <a href="#project-1" class="mobile-link py-1 hover:text-cyanaccent">01 Robotic Arm</a>
+        <a href="#project-2" class="mobile-link py-1 hover:text-cyanaccent">02 Data Logger</a>
+        <a href="#project-3" class="mobile-link py-1 hover:text-cyanaccent">03 Air Quality</a>
+        <a href="#project-4" class="mobile-link py-1 hover:text-cyanaccent">04 Humidification</a>
+        <a href="#contact" class="mobile-link py-1 text-cyanaccent">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="ambient-glow">
+
+    <!-- =========================================================
+         HERO SECTION (COHESIVE UNIFIED BIO + PROFILE PICTURE)
+    ========================================================== -->
+    <section id="hero" class="mx-auto max-w-4xl px-4 pb-16 pt-14 sm:px-6 sm:pt-20">
+      <div class="project-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col items-center gap-7 sm:flex-row sm:items-center sm:gap-8">
+
+          <!-- Compact Profile Picture Frame (200px x 220px on desktop) -->
+          <div class="relative shrink-0">
+            <!-- Subtle Corner Accent Brackets -->
+            <span class="pointer-events-none absolute -left-1.5 -top-1.5 h-4 w-4 border-l-2 border-t-2 border-cyanaccent"></span>
+            <span class="pointer-events-none absolute -right-1.5 -top-1.5 h-4 w-4 border-r-2 border-t-2 border-cyanaccent"></span>
+            <span class="pointer-events-none absolute -bottom-1.5 -left-1.5 h-4 w-4 border-b-2 border-l-2 border-cyanaccent/60"></span>
+            <span class="pointer-events-none absolute -bottom-1.5 -right-1.5 h-4 w-4 border-b-2 border-r-2 border-cyanaccent/60"></span>
+
+            <div class="relative h-[200px] w-[180px] overflow-hidden rounded-xl border border-borderdark bg-canvas p-2 sm:h-[220px] sm:w-[200px]">
+              <!-- REPLACE WITH YOUR PROFILE PHOTO: <img src="assets/profile.jpg" alt="Profile Photo" class="profile-img" /> -->
+              <div class="flex h-full w-full flex-col items-center justify-center rounded-lg border border-dashed border-slate-700/80 bg-card/60 p-4 text-center">
+                <div class="mb-2.5 flex h-14 w-14 items-center justify-center rounded-full border border-cyanaccent/30 bg-cyanaccent/10 text-cyanaccent">
+                  <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[10px] text-cyanaccent">assets/profile.jpg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tightly Paired Bio Content -->
+          <div class="text-center sm:text-left">
+            <span class="font-mono text-xs font-medium uppercase tracking-widest text-cyanaccent">
+              Lagos, Nigeria
+            </span>
+
+            <h1 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Olaoluwasubomi Owolala
+            </h1>
+
+            <p class="mt-2 font-mono text-xs text-slate-300 sm:text-sm">
+              Mechanical Engineering Graduate | Embedded Systems, Robotics &amp; Hardware Prototyping
+            </p>
+
+            <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+              Hands-on hardware engineer focused on microcontroller architectures, multi-sensor integration, and functional electromechanical prototyping.
+            </p>
+
+            <!-- Quick Links: Email, GitHub, LinkedIn -->
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+              <a href="mailto:samuelowolala@gmail.com" class="inline-flex items-center gap-2 rounded-lg border border-cyanaccent/40 bg-cyanaccent/10 px-3.5 py-2 font-mono text-xs text-cyanaccent transition hover:bg-cyanaccent hover:text-canvas">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                Email
+              </a>
+
+              <a href="https://github.com/Subomi-SB" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-borderdark bg-canvas px-3.5 py-2 font-mono text-xs text-slate-200 transition hover:border-cyanaccent/60 hover:text-cyanaccent">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                GitHub
+              </a>
+
+              <a href="https://www.linkedin.com/in/olaoluwasubomi-owolala/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-borderdark bg-canvas px-3.5 py-2 font-mono text-xs text-slate-200 transition hover:border-cyanaccent/60 hover:text-cyanaccent">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS CONTAINER (4 EQUAL DEDICATED SECTIONS)
+    ========================================================== -->
+    <div class="mx-auto max-w-5xl space-y-16 px-4 pb-20 sm:px-6">
+
+      <!-- =======================================================
+           PROJECT 01 — 6-DOF TELEOPERATED ROBOTIC ARM & WEARABLE OCU
+      ======================================================== -->
+      <section id="project-1" class="project-card scroll-mt-24 rounded-2xl p-6 sm:p-8 reveal">
+        <!-- Header & Tech Pills -->
+        <div class="flex flex-col gap-4 border-b border-borderdark pb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent">
+              Project 01
+            </span>
+            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">ESP32 (x4)</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">ESP-NOW</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">Madgwick IMU</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">VPython</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">PETG 3D Print</span>
+            </div>
+          </div>
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            6-DOF Teleoperated Robotic Arm &amp; Wearable OCU
+          </h2>
+        </div>
+
+        <!-- 3-Part Engineering Breakdown -->
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">What It Is</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              A 6-degree-of-freedom robotic manipulator controlled wirelessly in real time by a wearable Orientation Capture Unit (OCU).
+            </p>
+          </div>
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">Purpose</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              To enable intuitive, low-latency human-to-robot motion mirroring without complex joystick or inverse-kinematics keyboard inputs.
+            </p>
+          </div>
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">How It Was Built</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Architected around four ESP32 microcontrollers communicating over low-latency ESP-NOW. Wearable IMUs run Madgwick sensor fusion to track 3D limb orientation, paired with kinematic decoupling and a VPython digital twin for validation. Structural links and mounts were designed in parametric CAD and 3D-printed in PETG, driven by 270&deg; servos on the base, shoulder, and elbow, and 180&deg; servos on the wrist and gripper.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Media Showcase (Pictures / Video Tabs) -->
+        <div class="media-widget mt-8 overflow-hidden rounded-xl border border-borderdark bg-canvas">
+          <div class="flex items-center justify-between border-b border-borderdark px-4 py-3">
+            <div class="flex gap-2" role="tablist">
+              <button data-media-tab="pictures" class="media-tab active rounded-lg border border-borderdark px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanaccent/50">
+                Pictures
+              </button>
+              <button data-media-tab="video" class="media-tab rounded-lg border border-borderdark px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanaccent/50">
+                Video
+              </button>
+            </div>
+            <span class="font-mono text-[11px] text-slate-500">MEDIA // 01</span>
+          </div>
+
+          <!-- Pictures Panel -->
+          <div data-media-panel="pictures" class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-3">
+            <!-- Photo Slot 1 -->
+            <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-4 text-center">
+              <!-- REPLACE WITH YOUR PHOTO: <img src="assets/p1-build.jpg" alt="6-DOF Robotic Arm Physical Build" class="h-full w-full object-cover" /> -->
+              <svg class="mb-2 h-6 w-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span class="font-mono text-[11px] text-slate-400">Physical Build Photo</span>
+              <span class="mt-1 font-mono text-[10px] text-slate-500">assets/p1-build.jpg</span>
+            </div>
+
+            <!-- Photo Slot 2 -->
+            <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-4 text-center">
+              <!-- REPLACE WITH YOUR PHOTO: <img src="assets/p1-ocu.jpg" alt="Wearable OCU and ESP32 Nodes" class="h-full w-full object-cover" /> -->
+              <svg class="mb-2 h-6 w-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span class="font-mono text-[11px] text-slate-400">Wearable OCU &amp; Wiring</span>
+              <span class="mt-1 font-mono text-[10px] text-slate-500">assets/p1-ocu.jpg</span>
+            </div>
+
+            <!-- Photo Slot 3 -->
+            <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-4 text-center">
+              <!-- REPLACE WITH YOUR PHOTO: <img src="assets/p1-cad.jpg" alt="CAD Assembly and PETG 3D Prints" class="h-full w-full object-cover" /> -->
+              <svg class="mb-2 h-6 w-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span class="font-mono text-[11px] text-slate-400">CAD &amp; PETG 3D Prints</span>
+              <span class="mt-1 font-mono text-[10px] text-slate-500">assets/p1-cad.jpg</span>
+            </div>
+          </div>
+
+          <!-- Video Panel -->
+          <div data-media-panel="video" class="hidden p-4">
+            <div class="flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-6 text-center">
+              <!--
+                REPLACE WITH YOUTUBE EMBED OR LOCAL MP4:
+                <iframe class="h-full w-full" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="6-DOF Robotic Arm Demo" frameborder="0" allowfullscreen></iframe>
+                OR:
+                <video class="h-full w-full object-cover" controls playsinline>
+                  <source src="assets/p1-demo.mp4" type="video/mp4" />
+                </video>
+              -->
+              <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-cyanaccent/30 bg-cyanaccent/10 text-cyanaccent">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs text-slate-300">16:9 Demo Video Slot</span>
+              <span class="mt-1 font-mono text-[11px] text-slate-500">Drop in a YouTube &lt;iframe&gt; or assets/p1-demo.mp4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PROJECT 02 — 1000 HZ MULTI-SENSOR HIGH-SPEED DATA LOGGER
+      ======================================================== -->
+      <section id="project-2" class="project-card scroll-mt-24 rounded-2xl p-6 sm:p-8 reveal">
+        <!-- Header & Tech Pills -->
+        <div class="flex flex-col gap-4 border-b border-borderdark pb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent">
+              Project 02
+            </span>
+            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">ESP32</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">Dual-Core FreeRTOS</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">ADXL345</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">MAX31865 PT100</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">SD Logging</span>
+            </div>
+          </div>
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            1000 Hz Multi-Sensor High-Speed Data Logger
+          </h2>
+        </div>
+
+        <!-- 3-Part Engineering Breakdown -->
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">What It Is</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              A deterministic, high-frequency embedded data acquisition unit capable of sampling multiple industrial sensors at 1000 Hz.
+            </p>
+          </div>
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">Purpose</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              To capture fast mechanical vibrations, thermal shifts, and proximity events without timing drift or dropped packets during bench and field testing.
+            </p>
+          </div>
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">How It Was Built</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Engineered on an ESP32 utilizing dual-core FreeRTOS tasks to separate high-speed sensor polling from SD card write operations. Integrates an ADXL345 accelerometer, dual MAX31865 PT100 temperature sensors, and an LJ12A3-4-Z/BX inductive proximity sensor, logging synchronized time-series data directly to onboard SD storage.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Media Showcase (Pictures / Video Tabs) -->
+        <div class="media-widget mt-8 overflow-hidden rounded-xl border border-borderdark bg-canvas">
+          <div class="flex items-center justify-between border-b border-borderdark px-4 py-3">
+            <div class="flex gap-2" role="tablist">
+              <button data-media-tab="pictures" class="media-tab active rounded-lg border border-borderdark px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanaccent/50">
+                Pictures
+              </button>
+              <button data-media-tab="video" class="media-tab rounded-lg border border-borderdark px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanaccent/50">
+                Video
+              </button>
+            </div>
+            <span class="font-mono text-[11px] text-slate-500">MEDIA // 02</span>
+          </div>
+
+          <!-- Pictures Panel -->
+          <div data-media-panel="pictures" class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2">
+            <!-- Photo Slot 1 -->
+            <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-4 text-center">
+              <!-- REPLACE WITH YOUR PHOTO: <img src="assets/p2-hardware.jpg" alt="1000 Hz Data Logger Hardware Bench Setup" class="h-full w-full object-cover" /> -->
+              <svg class="mb-2 h-6 w-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span class="font-mono text-[11px] text-slate-400">Sensor &amp; Wiring Bench Photo</span>
+              <span class="mt-1 font-mono text-[10px] text-slate-500">assets/p2-hardware.jpg</span>
+            </div>
+
+            <!-- Photo Slot 2 -->
+            <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-4 text-center">
+              <!-- REPLACE WITH YOUR PHOTO: <img src="assets/p2-plot.jpg" alt="1000 Hz Logged Time-Series Output" class="h-full w-full object-cover" /> -->
+              <svg class="mb-2 h-6 w-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span class="font-mono text-[11px] text-slate-400">Logged Data / Serial Output</span>
+              <span class="mt-1 font-mono text-[10px] text-slate-500">assets/p2-plot.jpg</span>
+            </div>
+          </div>
+
+          <!-- Video Panel -->
+          <div data-media-panel="video" class="hidden p-4">
+            <div class="flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-6 text-center">
+              <!--
+                REPLACE WITH YOUTUBE EMBED OR LOCAL MP4:
+                <iframe class="h-full w-full" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="1000 Hz Data Logger Demo" frameborder="0" allowfullscreen></iframe>
+                OR:
+                <video class="h-full w-full object-cover" controls playsinline>
+                  <source src="assets/p2-demo.mp4" type="video/mp4" />
+                </video>
+              -->
+              <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-cyanaccent/30 bg-cyanaccent/10 text-cyanaccent">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs text-slate-300">16:9 Demo Video Slot</span>
+              <span class="mt-1 font-mono text-[11px] text-slate-500">Drop in a YouTube &lt;iframe&gt; or assets/p2-demo.mp4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PROJECT 03 — ESP32 AIR QUALITY MONITORING SYSTEM
+      ======================================================== -->
+      <section id="project-3" class="project-card scroll-mt-24 rounded-2xl p-6 sm:p-8 reveal">
+        <!-- Header & Tech Pills -->
+        <div class="flex flex-col gap-4 border-b border-borderdark pb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent">
+              Project 03
+            </span>
+            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">ESP32</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">SCD40 / SHT40 / BME680</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">PMS5003</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">Firebase</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">GitHub OTA</span>
+            </div>
+          </div>
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            ESP32 Air Quality Monitoring System
+          </h2>
+        </div>
+
+        <!-- 3-Part Engineering Breakdown -->
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">What It Is</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              A connected, multi-parameter environmental monitoring node with live web telemetry and remote firmware management.
+            </p>
+          </div>
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">Purpose</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              To continuously track indoor and ambient air quality metrics while allowing seamless remote updates without physical access to the hardware.
+            </p>
+          </div>
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">How It Was Built</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Combines four environmental sensors&mdash;SCD40 (CO2), SHT40 (temperature/humidity), BME680 (VOC/pressure), and a Plantower PMS5003 (particulate matter)&mdash;on a single ESP32 platform. Streams live readings to a Firebase Realtime Database web dashboard and integrates automated Over-The-Air (OTA) firmware updates via GitHub Releases.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Media Showcase (Pictures / Video Tabs) -->
+        <div class="media-widget mt-8 overflow-hidden rounded-xl border border-borderdark bg-canvas">
+          <div class="flex items-center justify-between border-b border-borderdark px-4 py-3">
+            <div class="flex gap-2" role="tablist">
+              <button data-media-tab="pictures" class="media-tab active rounded-lg border border-borderdark px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanaccent/50">
+                Pictures
+              </button>
+              <button data-media-tab="video" class="media-tab rounded-lg border border-borderdark px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanaccent/50">
+                Video
+              </button>
+            </div>
+            <span class="font-mono text-[11px] text-slate-500">MEDIA // 03</span>
+          </div>
+
+          <!-- Pictures Panel -->
+          <div data-media-panel="pictures" class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2">
+            <!-- Photo Slot 1 -->
+            <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-4 text-center">
+              <!-- REPLACE WITH YOUR PHOTO: <img src="assets/p3-node.jpg" alt="ESP32 Air Quality Sensor Node" class="h-full w-full object-cover" /> -->
+              <svg class="mb-2 h-6 w-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span class="font-mono text-[11px] text-slate-400">Sensor Node Hardware</span>
+              <span class="mt-1 font-mono text-[10px] text-slate-500">assets/p3-node.jpg</span>
+            </div>
+
+            <!-- Photo Slot 2 -->
+            <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-4 text-center">
+              <!-- REPLACE WITH YOUR PHOTO: <img src="assets/p3-dashboard.jpg" alt="Firebase Real-Time Telemetry Dashboard" class="h-full w-full object-cover" /> -->
+              <svg class="mb-2 h-6 w-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span class="font-mono text-[11px] text-slate-400">Web Telemetry Dashboard</span>
+              <span class="mt-1 font-mono text-[10px] text-slate-500">assets/p3-dashboard.jpg</span>
+            </div>
+          </div>
+
+          <!-- Video Panel -->
+          <div data-media-panel="video" class="hidden p-4">
+            <div class="flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-6 text-center">
+              <!--
+                REPLACE WITH YOUTUBE EMBED OR LOCAL MP4:
+                <iframe class="h-full w-full" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Air Quality Monitor Demo" frameborder="0" allowfullscreen></iframe>
+                OR:
+                <video class="h-full w-full object-cover" controls playsinline>
+                  <source src="assets/p3-demo.mp4" type="video/mp4" />
+                </video>
+              -->
+              <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-cyanaccent/30 bg-cyanaccent/10 text-cyanaccent">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs text-slate-300">16:9 Demo Video Slot</span>
+              <span class="mt-1 font-mono text-[11px] text-slate-500">Drop in a YouTube &lt;iframe&gt; or assets/p3-demo.mp4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PROJECT 04 — 4-CHAMBER CLOSED-LOOP AUTOMATED HUMIDIFICATION SYSTEM
+      ======================================================== -->
+      <section id="project-4" class="project-card scroll-mt-24 rounded-2xl p-6 sm:p-8 reveal">
+        <!-- Header & Tech Pills -->
+        <div class="flex flex-col gap-4 border-b border-borderdark pb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent">
+              Project 04
+            </span>
+            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">ESP32</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">DHT22 (x4)</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">INA219 Current Sense</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">Optocoupler Isolation</span>
+              <span class="rounded-md border border-borderdark bg-canvas px-2.5 py-1">Firebase</span>
+            </div>
+          </div>
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            4-Chamber Closed-Loop Automated Humidification System
+          </h2>
+        </div>
+
+        <!-- 3-Part Engineering Breakdown -->
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">What It Is</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              A multi-zone automated environmental control system managing humidity across four independent chambers simultaneously.
+            </p>
+          </div>
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">Purpose</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              To maintain precise target humidity levels across isolated test chambers with hardware-verified fault detection.
+            </p>
+          </div>
+          <div class="rounded-xl border border-borderdark/80 bg-canvas/70 p-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent">How It Was Built</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Built around an ESP32 interfacing four DHT22 temperature/humidity sensors, four INA219 current sensors, and optocoupler-isolated 5V ultrasonic humidifiers, with telemetry synced to Firebase Realtime Database. Instead of relying on software boolean flags, the controller verifies the true active state of each humidifier directly from real-time INA219 current draw.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Media Showcase (Pictures / Video Tabs) -->
+        <div class="media-widget mt-8 overflow-hidden rounded-xl border border-borderdark bg-canvas">
+          <div class="flex items-center justify-between border-b border-borderdark px-4 py-3">
+            <div class="flex gap-2" role="tablist">
+              <button data-media-tab="pictures" class="media-tab active rounded-lg border border-borderdark px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanaccent/50">
+                Pictures
+              </button>
+              <button data-media-tab="video" class="media-tab rounded-lg border border-borderdark px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanaccent/50">
+                Video
+              </button>
+            </div>
+            <span class="font-mono text-[11px] text-slate-500">MEDIA // 04</span>
+          </div>
+
+          <!-- Pictures Panel -->
+          <div data-media-panel="pictures" class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2">
+            <!-- Photo Slot 1 -->
+            <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-4 text-center">
+              <!-- REPLACE WITH YOUR PHOTO: <img src="assets/p4-chambers.jpg" alt="4-Chamber Humidification Hardware" class="h-full w-full object-cover" /> -->
+              <svg class="mb-2 h-6 w-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span class="font-mono text-[11px] text-slate-400">Control Circuit &amp; Chambers</span>
+              <span class="mt-1 font-mono text-[10px] text-slate-500">assets/p4-chambers.jpg</span>
+            </div>
+
+            <!-- Photo Slot 2 -->
+            <div class="flex aspect-[4/3] flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-4 text-center">
+              <!-- REPLACE WITH YOUR PHOTO: <img src="assets/p4-telemetry.jpg" alt="INA219 Current Verification and Telemetry" class="h-full w-full object-cover" /> -->
+              <svg class="mb-2 h-6 w-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span class="font-mono text-[11px] text-slate-400">Telemetry &amp; Current Diagnostics</span>
+              <span class="mt-1 font-mono text-[10px] text-slate-500">assets/p4-telemetry.jpg</span>
+            </div>
+          </div>
+
+          <!-- Video Panel -->
+          <div data-media-panel="video" class="hidden p-4">
+            <div class="flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-700 bg-card/50 p-6 text-center">
+              <!--
+                REPLACE WITH YOUTUBE EMBED OR LOCAL MP4:
+                <iframe class="h-full w-full" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="4-Chamber Humidification Demo" frameborder="0" allowfullscreen></iframe>
+                OR:
+                <video class="h-full w-full object-cover" controls playsinline>
+                  <source src="assets/p4-demo.mp4" type="video/mp4" />
+                </video>
+              -->
+              <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-cyanaccent/30 bg-cyanaccent/10 text-cyanaccent">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs text-slate-300">16:9 Demo Video Slot</span>
+              <span class="mt-1 font-mono text-[11px] text-slate-500">Drop in a YouTube &lt;iframe&gt; or assets/p4-demo.mp4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =========================================================
+         MINIMAL FOOTER / CONTACT
+    ========================================================== -->
+    <footer id="contact" class="border-t border-borderdark/80 bg-canvas/80">
+      <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-4 py-12 sm:flex-row sm:px-6">
+        <div class="text-center sm:text-left">
+          <h2 class="text-lg font-semibold text-white">Olaoluwasubomi Owolala</h2>
+          <p class="mt-1 text-sm text-slate-400">
+            &copy; 2026 Olaoluwasubomi Owolala &middot; Lagos, Nigeria
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 font-mono text-xs">
+          <a href="mailto:samuelowolala@gmail.com" class="rounded-lg border border-cyanaccent/40 bg-cyanaccent/10 px-4 py-2 text-cyanaccent transition hover:bg-cyanaccent hover:text-canvas">
+            Email
+          </a>
+          <a href="https://github.com/Subomi-SB" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-borderdark bg-card px-4 py-2 text-slate-200 transition hover:border-cyanaccent/50 hover:text-cyanaccent">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/olaoluwasubomi-owolala/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-borderdark bg-card px-4 py-2 text-slate-200 transition hover:border-cyanaccent/50 hover:text-cyanaccent">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       INTERACTIVE SCRIPTS
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Independent Pictures / Video Tab Switcher for Each Project Section
+      const mediaWidgets = document.querySelectorAll('.media-widget');
+      mediaWidgets.forEach((widget) => {
+        const tabs = widget.querySelectorAll('[data-media-tab]');
+        const panels = widget.querySelectorAll('[data-media-panel]');
+
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-media-tab');
+
+            tabs.forEach((t) => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            panels.forEach((panel) => {
+              if (panel.getAttribute('data-media-panel') === target) {
+                panel.classList.remove('hidden');
+              } else {
+                panel.classList.add('hidden');
+              }
+            });
+          });
+        });
+      });
+
+      // 2. Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // 3. Toast Notification & iFrame-Safe Copy Email
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer;
+
+      function showToast(message) {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      }
+
+      const emailButtons = document.querySelectorAll('.copy-email-trigger');
+      emailButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const email = btn.getAttribute('data-copy-email');
+          try {
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Copied: ${email}`);
+          } catch (err) {
+            showToast(`Email: ${email}`);
+          }
+        });
+      });
+
+      // 4. Scroll Reveal Observer
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
